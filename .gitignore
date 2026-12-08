@@ -1,0 +1,14 @@
+# Données : jamais versionnées (voir data/README.md pour les télécharger)
+data/*
+!data/README.md
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Outil local de mise en forme du rapport (non publié)
+scripts/make_report.py
+
+*.part

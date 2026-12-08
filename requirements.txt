@@ -1,0 +1,13 @@
+# Python 3.11 — versions exactes utilisées pour produire les résultats du dépôt.
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+requests==2.34.2
+tsfresh==0.21.2      # caractéristiques et sélection de l'article
+xgboost==3.2.0       # baseline de l'article
+lightgbm==4.7.0      # baseline de l'article
+tabpfn==10.3.0       # TabPFN v2 (poids téléchargés sans compte)
+torch==2.15.0        # requis par TabPFN (version CPU suffisante)
