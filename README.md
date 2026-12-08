@@ -75,19 +75,19 @@ Partie test, 30 % de test (35 patients sur 116, 26 sur 85), moyenne ± écart-ty
 | 85 patients publics · sans fuite | optimisé | LR (article) | 0,49 ± 0,04 | 0,53 ± 0,03 | 0,55 ± 0,13 | 0,51 ± 0,08 | −0,04 ± 0,09 | 0,47 ± 0,05 |
 | 85 patients publics · sans fuite | optimisé | TabPFN v2 | 0,52 ± 0,01 | 0,53 ± 0,05 | 0,61 ± 0,10 | 0,54 ± 0,06 | 0,02 ± 0,02 | 0,53 ± 0,03 |
 
-Mon meilleur résultat moyen est un MCC de 0,41 ± 0,15 (TabPFN, seuil optimisé), ce qui reste en dessous du MCC de 0,46 publié. Les deux chiffres ne se comparent pas directement : l'article rapporte un seul découpage, alors que je moyenne 5 graines. À seuil optimisé égal, TabPFN obtient en MCC protocole de l'article : 0,41 contre 0,37 ; 116 patients sans fuite : 0,35 contre 0,34 ; 85 patients publics : 0,02 contre −0,04 (TabPFN contre régression logistique). Ces écarts ne dépassent pas la variation d'une graine à l'autre : avec ces caractéristiques et si peu de patients, le modèle le plus récent ne fait pas nettement mieux qu'une régression logistique, comme l'annonce la littérature. Optimiser le seuil de décision apporte en moyenne 0,06 de MCC, contre 0,04 d'écart moyen entre les deux modèles. Sur la question réellement visée, TDAH contre autres patients psychiatriques (85 patients publics, sans fuite), les MCC sont de −0,04 et 0,02 (AUC 0,47 et 0,53) : l'actigraphie résumée par tsfresh ne suffit pas à distinguer le TDAH des autres troubles. C'est la principale limite à lever, d'où les pistes ci-dessous.
+Avec 30 % de test, mon meilleur résultat moyen est un MCC de 0,41 ± 0,15 (TabPFN, seuil optimisé), ce qui reste en dessous du MCC de 0,46 publié. Les deux chiffres ne se comparent pas directement : l'article rapporte un seul découpage, alors que je moyenne 5 graines (sur le réglage de l'article, 20 % de test, voir la section 3 bis). À seuil optimisé égal, TabPFN obtient en MCC protocole de l'article : 0,41 contre 0,37 ; 116 patients sans fuite : 0,35 contre 0,34 ; 85 patients publics : 0,02 contre −0,04 (TabPFN contre régression logistique). Ces écarts ne dépassent pas la variation d'une graine à l'autre : avec ces caractéristiques et si peu de patients, le modèle le plus récent ne fait pas nettement mieux qu'une régression logistique, comme l'annonce la littérature. Optimiser le seuil de décision apporte en moyenne 0,06 de MCC, contre 0,04 d'écart moyen entre les deux modèles. Sur la question réellement visée, TDAH contre autres patients psychiatriques (85 patients publics, sans fuite), les MCC sont de −0,04 et 0,02 (AUC 0,47 et 0,53) : l'actigraphie résumée par tsfresh ne suffit pas à distinguer le TDAH des autres troubles. C'est la principale limite à lever, d'où les pistes ci-dessous.
 
-**Sur le découpage exact de l'article** (20 % de test, graine 0, protocole des auteurs) :
+**Sur le réglage exact de l'article** (20 % de test, protocole des auteurs ; graine 0 = découpage publié, puis moyenne ± écart-type sur 5 graines) :
 
-| Modèle | Accuracy | Précision | Rappel | F1 | MCC | AUC |
-|---|---|---|---|---|---|---|
-| Article, LR (publié) | 0,71 | 0,58 | 0,82 | 0,68 | 0,46 | — |
-| LR (article), seuil 0,5 | 0,71 | 0,58 | 0,82 | 0,68 | 0,46 | 0,82 |
-| TabPFN v2, seuil 0,5 | 0,74 | 0,62 | 0,81 | 0,69 | 0,50 | 0,85 |
-| LR (article), seuil optimisé | 0,61 | 0,50 | 0,99 | 0,66 | 0,43 | 0,82 |
-| TabPFN v2, seuil optimisé | 0,62 | 0,50 | 1,00 | 0,67 | 0,45 | 0,85 |
+| Modèle | MCC graine 0 | MCC moyen | AUC moyenne | F1 moyen |
+|---|---|---|---|---|
+| Article, LR (publié) | 0,46 | — | — | — |
+| LR (article), seuil 0,5 | 0,46 | 0,39 ± 0,18 | 0,77 ± 0,08 | 0,64 ± 0,11 |
+| TabPFN v2, seuil 0,5 | 0,50 | 0,35 ± 0,17 | 0,78 ± 0,09 | 0,60 ± 0,10 |
+| LR (article), seuil optimisé | 0,43 | 0,43 ± 0,13 | 0,77 ± 0,08 | 0,65 ± 0,08 |
+| TabPFN v2, seuil optimisé | 0,45 | 0,45 ± 0,13 | 0,78 ± 0,09 | 0,66 ± 0,07 |
 
-Sur ce découpage, ma régression logistique retrouve le MCC publié (0,46), ce qui valide la comparaison. TabPFN v2 au seuil 0,5 obtient un MCC de 0,50 (AUC 0,85 contre 0,82) : il dépasse le 0,46 de l'article. Ce résultat reste fragile : il repose sur un seul découpage de 24 patients, où l'écart correspond à peu près à un patient mieux classé, alors que le MCC de la régression logistique varie de 0,21 à 0,66 d'une graine à l'autre avec ce même réglage ; sur 5 graines (Tableau 2), les deux modèles sont à égalité. Il faut le confirmer sur davantage de découpages.
+Sur ce réglage, ma régression logistique retrouve le MCC publié sur la graine 0 (0,46), ce qui valide la comparaison. Au seuil 0,5, TabPFN obtient un MCC moyen de 0,35 contre 0,39 et fait mieux sur 2 graines sur 5. Au seuil optimisé, TabPFN obtient un MCC moyen de 0,45 contre 0,43 et fait mieux sur 5 graines sur 5. Son AUC est plus haute sur 4 graines sur 5 (0,78 contre 0,77 en moyenne). Le 0,50 de TabPFN sur la graine 0 était donc en partie un découpage favorable. Les écarts entre les deux modèles restent petits devant la variation d'une graine à l'autre (MCC de la régression logistique de 0,21 à 0,66) : TabPFN fait au moins aussi bien que le modèle publié, sans le dépasser nettement.
 <!-- /RESULTATS_ETAPE2 -->
 
 ![MCC par modèle et par protocole](results/figures/mcc_comparison.png)
@@ -130,8 +130,8 @@ cd ../..
 # un calcul interrompu reprend où il s'était arrêté)
 python scripts/02_tabpfn.py --configs paper116 --protocols article_leaky no_leak
 python scripts/02_tabpfn.py --configs public85 --protocols no_leak
-# TabPFN sur le découpage exact de l'article (20 % de test, graine 0)
-python scripts/02_tabpfn.py --configs paper116 --protocols article_leaky --seeds 0 --test-ratio 0.2
+# Réglage exact de l'article (20 % de test), graines 0 à 4 -> results/raw/step2_test20/
+python scripts/02_tabpfn.py --configs paper116 --protocols article_leaky --test-ratio 0.2
 # -> results/raw/step2/ (par graine et par fold) et results/tables/step2_tabpfn_summary.csv
 ```
 
